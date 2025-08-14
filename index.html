@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Awesome Dialog Box</title>
+</head>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 100px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.dialog-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.dialog-box {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  max-width: 300px;
+  margin: auto;
+  animation: popin 0.3s ease-in-out;
+}
+
+@keyframes popin {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+</style>
+<body>
+  <button id="openDialog">Open Dialog</button>
+
+  <div class="dialog-overlay" id="dialogOverlay">
+    <div class="dialog-box">
+      <h2>Hey there 👋</h2>
+      <p>This is an awesome custom dialog box.</p>
+      <button id="closeDialog">Close</button>
+    </div>
+  </div>
+
+  <script>
+  document.getElementById("openDialog").addEventListener("click", () => {
+  document.getElementById("dialogOverlay").style.display = "flex";
+});
+
+document.getElementById("closeDialog").addEventListener("click", () => {
+  document.getElementById("dialogOverlay").style.display = "none";
+});
+</script>
+</body>
+</html>
