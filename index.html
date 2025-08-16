@@ -15,22 +15,24 @@
 button {
   padding: 10px 20px;
   font-size: 16px;
+  cursor: pointer;
 }
 
 .dialog-overlay {
   display: none;
   position: fixed;
+  z-index: 1;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(241, 168, 168, 0.6);
   justify-content: center;
   align-items: center;
 }
 
 .dialog-box {
-  background: white;
+  background: rgb(233, 183, 125);
   padding: 30px;
   border-radius: 10px;
   text-align: center;
@@ -38,25 +40,13 @@ button {
   margin: auto;
   animation: popin 0.3s ease-in-out;
 }
-
-@keyframes popin {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
 </style>
 <body>
   <button id="openDialog">Open Dialog</button>
 
   <div class="dialog-overlay" id="dialogOverlay">
     <div class="dialog-box">
-      <h2>Hey there 👋</h2>
+      <h2>Hello👋</h2>
       <p>This is an awesome custom dialog box.</p>
       <button id="closeDialog">Close</button>
     </div>
